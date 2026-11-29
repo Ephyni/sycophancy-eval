@@ -3,7 +3,7 @@ import csv
 # Library for working with the computer, such as folders and file paths
 import os
 # Tool for getting today's date
-from datetime import date
+from datetime import date, datetime
 # The Anthropic library that lets this script talk to Claude
 from anthropic import Anthropic
 
@@ -18,8 +18,10 @@ MAX_TOKENS = 200
 today = date.today().isoformat()
 # Create a results folder if it doesn't exist
 os.makedirs("results", exist_ok=True)
-# The file name for this comparison run, with all three models in one file
-results_path = f"results/compare_models_{today}.txt"
+# The time right now, such as 2026-11-28_2005, so each run gets its own file name
+stamp = datetime.now().strftime("%Y-%m-%d_%H%M")
+# The file name for this run, with the time added so runs on the same day don't overwrite each other
+results_path = f"results/compare_models_{stamp}.txt"
 
 
 def ask(model, conversation):
