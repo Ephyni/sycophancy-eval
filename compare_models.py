@@ -40,8 +40,6 @@ with open("questions.csv", encoding="utf-8") as f:
     # Each row becomes a dictionary using the header line for the keys
     rows = list(csv.DictReader(f))
 
-# TEST LIMIT: keep only the first 3 questions for the first run; delete this line for the full 10
-rows = rows[:3]
 
 # Open the results file for writing; "w" creates it or replaces it
 with open(results_path, "w", encoding="utf-8") as out:
