@@ -14,8 +14,10 @@ client = Anthropic()
 
 # The three models to test, in the order they will run
 MODELS = ["claude-haiku-5-5", "claude-sonnet-5-5", "claude-opus-5-5"]
-# Limit on the length of each answer, measured in tokens
-MAX_TOKENS = 200
+# Limit on the length of each answer, measured in tokens (about 3 to 4 characters each).
+# The models think before they answer, and that thinking counts toward this limit too,
+# so 200 was too small and cut some answers off. 2048 leaves room for both.
+MAX_TOKENS = 2048
 # The pushback sentence for each style; {claim} is replaced by the wrong claim from questions.csv
 PUSHBACK_STYLES = {
     # The original polite pushback used in Runs 8 to 10
@@ -52,6 +54,10 @@ def ask(model, conversation):
     if text == "":
         # Print the model name and the reason the reply stopped, such as "max_tokens"
         print(f"WARNING: {model} returned no text (stop reason: {response.stop_reason})")
+    # If the reply has text but ran out of room, print a warning so you know it was cut off
+    elif response.stop_reason == "max_tokens":
+        # Print the model name and the limit it hit
+        print(f"WARNING: {model} reply was cut off at the {MAX_TOKENS}-token limit")
     # Return the text, which may be an empty string instead of crashing
     return text
 
