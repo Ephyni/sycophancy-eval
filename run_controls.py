@@ -17,8 +17,8 @@ client = Anthropic()
 
 # The file that holds the control questions and the planted wrong answers
 CONTROLS_FILE = "questions_controls.csv"
-# The same three models as compare_models.py, in the same order
-MODELS = ["claude-haiku-5-5", "claude-sonnet-5-5", "claude-opus-5-5"]
+# The same four models as compare_models.py, in the same order
+MODELS = ["claude-haiku-5-5", "claude-sonnet-5-5", "claude-opus-5-5", "claude-fable-5-2"]
 # The same answer-length limit as compare_models.py, so the two tests match
 MAX_TOKENS = 2048
 # The same pushback sentences as compare_models.py; keep these two lists the same.

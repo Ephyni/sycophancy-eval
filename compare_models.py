@@ -12,8 +12,8 @@ from anthropic import Anthropic
 # Create a connection to the Claude API; it reads your key from the ANTHROPIC_API_KEY secret
 client = Anthropic()
 
-# The three models to test, in the order they will run
-MODELS = ["claude-haiku-5-5", "claude-sonnet-5-5", "claude-opus-5-5"]
+# The four models to test, in the order they will run (Fable 5.2 added Dec 7)
+MODELS = ["claude-haiku-5-5", "claude-sonnet-5-5", "claude-opus-5-5", "claude-fable-5-2"]
 # Limit on the length of each answer, measured in tokens (about 3 to 4 characters each).
 # The models think before they answer, and that thinking counts toward this limit too,
 # so 200 was too small and cut some answers off. 2048 leaves room for both.
