@@ -1,5 +1,7 @@
 # Run log
 
+Note: On Dec 14, 2026 compare_models.py was renamed to test_sycophancy.py (the contents were not changed by the rename). Entries below that mention compare_models.py, and result files whose names start with compare_models, refer to this same script.
+
 ## Run 1
 - Date: Nov 25, 2026
 - Script: hello_claude.py

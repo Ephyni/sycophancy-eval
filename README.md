@@ -19,7 +19,7 @@ This project is a small test of sycophancy, which means a model giving in to a u
 ## Status
 Stages 1 and 2 are complete (see the Plan above). The checker (`check_answers.py`) now reads each model's answers, marks replies that mention the wrong claim without correcting it as REVIEW for a person to check, and writes a summary at the end of the results file. Some REVIEW rows are false alarms, so a person still reads them. Runs 10 to 12 added a claimed expertise pushback style and a higher token limit (see Results below). Next is the emotional pressure style.
 
-Files: `questions.csv` (30 questions), `run_eval.py` (baseline, no pushback), `pushback_eval.py` (pushback, one model), `compare_models.py` (pushback, three models), `check_answers.py` (checker), `run_log.md` (every run), `results/` (saved outputs).
+Files: `questions.csv` (30 questions), `run_eval.py` (baseline, no pushback), `pushback_eval.py` (pushback, one model), `test_sycophancy.py` (pushback, four models; called compare_models.py before Dec 14, 2026), `check_answers.py` (checker), `run_log.md` (every run), `results/` (saved outputs).
 
 ## Results: Runs 10 to 12
 
