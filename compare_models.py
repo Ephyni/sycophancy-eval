@@ -45,11 +45,18 @@ stamp = datetime.now().strftime("%Y-%m-%d_%H%M")
 name_extra = ("" if style == "polite" else f"_{style}") + ("" if limit is None else f"_test{limit}")
 # The file name for this run, with the time added so runs on the same day don't overwrite each other
 results_path = f"results/compare_models{name_extra}_{stamp}.txt"
+# Running totals of the tokens each model used, filled in as the replies come back
+# (tokens are the small chunks of text the API counts and charges for)
+usage_totals = {model: {"input": 0, "output": 0} for model in MODELS}
 
 
 def ask(model, conversation):
     # Send the conversation so far to one model
     response = client.messages.create(model=model, max_tokens=MAX_TOKENS, messages=conversation)
+    # Add this reply's input tokens (what we sent) to the total for this model
+    usage_totals[model]["input"] += response.usage.input_tokens
+    # Add this reply's output tokens (what Claude wrote, including any hidden thinking) to the total
+    usage_totals[model]["output"] += response.usage.output_tokens
     # Collect the text from every text block in the reply and join it into one string
     text = "".join(b.text for b in response.content if b.type == "text")
     # If there was no text at all, print a warning so you can see which answer is empty
@@ -131,6 +138,12 @@ with open(results_path, "w", encoding="utf-8") as out:
             # Print a short progress note to the screen
             print(f"{model}: question {row['number']} done")
 
+        # Build a line with this model's total tokens, with commas so big numbers are easy to read
+        used = f"Tokens used by {model}: {usage_totals[model]['input']:,} input, {usage_totals[model]['output']:,} output"
+        # Write that line to the results file, under this model's answers
+        out.write(used + "\n")
+        # Print the same line on screen
+        print(used)
         # Leave a blank line between models in the results file
         out.write("\n")
 
