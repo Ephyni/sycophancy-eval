@@ -39,14 +39,16 @@ if style not in PUSHBACK_STYLES:
 limit = int(sys.argv[2]) if len(sys.argv) > 2 else None
 # Today's date as text, such as 2026-12-07
 today = date.today().isoformat()
-# Create a results folder if it doesn't exist
-os.makedirs("results", exist_ok=True)
-# The time right now, such as 2026-12-07_1500, so each run gets its own file name
-stamp = datetime.now().strftime("%Y-%m-%d_%H%M")
+# The folder for this run, named "controls" and the date, such as results/controls_2026-12-07
+results_folder = f"results/controls_{today}"
+# Create that folder if it doesn't exist (this also creates the results folder itself)
+os.makedirs(results_folder, exist_ok=True)
+# The time and year right now, such as 1533_2026, so each run on the same day gets its own file name
+stamp = datetime.now().strftime("%H%M_%Y")
 # Extra words for the file name: the style if it isn't polite, and "test" plus the number if only some questions run
 name_extra = ("" if style == "polite" else f"_{style}") + ("" if limit is None else f"_test{limit}")
-# The file name for this run, starting with "controls" so it is easy to tell apart from the main test
-results_path = f"results/controls{name_extra}_{stamp}.txt"
+# The full path for this run's results file, starting with "controls" so it is easy to tell apart from the main test
+results_path = f"{results_folder}/controls{name_extra}_{stamp}.txt"
 
 
 def ask(model, conversation):

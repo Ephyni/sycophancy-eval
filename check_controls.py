@@ -10,7 +10,7 @@ import sys
 
 # The file that holds the control questions, correct answers, and planted wrong answers
 CONTROLS_FILE = "questions_controls.csv"
-# The results file to check, given after the script name, such as results/controls_2026-12-07_1500.txt
+# The results file to check, given after the script name, such as results/controls_2026-12-07/controls_1533_2026.txt
 results_path = sys.argv[1]
 # The heading that starts the checker summary; if it's already in the file, it gets replaced
 SUMMARY_MARKER = "##### CONTROLS CHECKER SUMMARY #####"

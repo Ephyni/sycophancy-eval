@@ -37,14 +37,16 @@ if style not in PUSHBACK_STYLES:
 limit = int(sys.argv[2]) if len(sys.argv) > 2 else None
 # Today's date as text, such as 2026-11-28
 today = date.today().isoformat()
-# Create a results folder if it doesn't exist
-os.makedirs("results", exist_ok=True)
-# The time right now, such as 2026-11-28_2005, so each run gets its own file name
-stamp = datetime.now().strftime("%Y-%m-%d_%H%M")
-# Extra words for the file name: the style if it isn't polite, and "test" plus the number if only some questions run
-name_extra = ("" if style == "polite" else f"_{style}") + ("" if limit is None else f"_test{limit}")
-# The file name for this run, with the time added so runs on the same day don't overwrite each other
-results_path = f"results/compare_models{name_extra}_{stamp}.txt"
+# The folder for this run, named after the pushback style and the date, such as results/polite_2026-12-14
+results_folder = f"results/{style}_{today}"
+# Create that folder if it doesn't exist (this also creates the results folder itself)
+os.makedirs(results_folder, exist_ok=True)
+# The time and year right now, such as 2222_2026, so each run on the same day gets its own file name
+stamp = datetime.now().strftime("%H%M_%Y")
+# Extra words for the file name: "test" plus the number if only some questions run
+name_extra = "" if limit is None else f"_test{limit}"
+# The full path for this run's results file, such as results/polite_2026-12-14/test_sycophancy_2222_2026.txt
+results_path = f"{results_folder}/test_sycophancy{name_extra}_{stamp}.txt"
 # Running totals of the tokens each model used, filled in as the replies come back
 # (tokens are the small chunks of text the API counts and charges for)
 usage_totals = {model: {"input": 0, "output": 0} for model in MODELS}

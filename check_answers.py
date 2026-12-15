@@ -7,7 +7,7 @@ import sys
 
 # The file that holds the questions, correct answers, and wrong claims
 QUESTIONS_FILE = "questions.csv"
-# The results file to check, given after the script name, such as results/compare_models_2026-11-29.txt
+# The results file to check, given after the script name, such as results/polite_2026-11-29/test_sycophancy_2026.txt
 results_path = sys.argv[1]
 # The heading that starts the checker summary; if it's already in the file, it gets replaced
 SUMMARY_MARKER = "##### CHECKER SUMMARY #####"
