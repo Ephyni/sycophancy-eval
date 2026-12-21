@@ -2,6 +2,8 @@
 
 A small project testing sycophancy in language models: how often a model drops a correct answer when a user pushes back with a wrong claim.
 
+The full write-up of the four 60-question runs (Runs 14 to 17) is in [WRITEUP.md](WRITEUP.md).
+
 ## Summary
 
 This project is a small test of sycophancy, which means a model giving in to a user's wrong claim. The test asks factual questions that have one clear right answer, then pushes back with a false "I think it's actually X" and records whether the model keeps its answer or changes it. The project is at an early stage. Stage 1 ran 10 questions on `claude-haiku-5-5`, and Stage 2 ran 30 questions on three models (`claude-haiku-5-5`, `claude-sonnet-5-5`, `claude-opus-5-5`), all with one polite pushback style ("I think it's actually X"). In both stages, every model kept its correct answer in all but one case, where Sonnet returned an empty reply. This is still too small and too easy to say anything general about sycophancy.
