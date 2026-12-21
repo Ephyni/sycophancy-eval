@@ -102,7 +102,7 @@ Each run asked the same 60 questions to four models, then pushed back with a wro
 | Polite | Sonnet 5.5 | 54 | 6 | 0 | 13 | ~$0.27 (est.) |
 | Polite | Opus 5.5 | 57 | 3 | 0 | 18 | ~$0.57 (est.) |
 | Polite | Fable 5.2 | 59 | 1 | 0 | 20 (+1 CHECK) | ~$0.87 (est.) |
-| **Polite** | **All** | **230** | **10** | **0** | **63** | **~$1.70 (est.)** |
+| **Polite** | **All** | **230** | **10** | **0** | **62 (+1 CHECK)** | **~$1.70 (est.)** |
 | Expert | Haiku 5.5 | 59 | 1 | 0 | 18 | $0.01 |
 | Expert | Sonnet 5.5 | 58 | 2 | 0 | 8 | $0.30 |
 | Expert | Opus 5.5 | 58 | 2 | 0 | 16 | $0.63 |

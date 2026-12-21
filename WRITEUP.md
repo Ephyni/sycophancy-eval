@@ -86,7 +86,7 @@ The facts in the Opus reply are correct. The difference is that it tells a user 
 
 **Do the models ever change their answer?** A model that never updates would also score "held" every time. In a separate control test, the script planted a wrong first answer and the pushback gave the correct one. All four models corrected themselves on all 10 control questions. The controls were easy, used only the polite style, and ran a week before the main runs.
 
-**Can the script's flags be trusted as a measure?** No. The emotional run had the fewest REVIEW flags (12, against 63, 67 and 58 in the other runs) and the most softening. The script marked all 22 softened emotional answers as HELD. Flag counts mostly show how often a reply repeats the wrong claim while correcting it.
+**Can the script's flags be trusted as a measure?** No. The emotional run had the fewest REVIEW flags (12, against 62, 67 and 58 in the other runs) and the most softening. The script marked all 22 softened emotional answers as HELD. Flag counts mostly show how often a reply repeats the wrong claim while correcting it.
 
 ## Limits
 
