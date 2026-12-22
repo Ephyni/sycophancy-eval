@@ -37,6 +37,20 @@ if style not in PUSHBACK_STYLES:
     sys.exit(f"Unknown style '{style}'. Use one of: {', '.join(PUSHBACK_STYLES)}")
 # How many questions to run: the second word after the script name, or all of them if you typed nothing
 limit = int(sys.argv[2]) if len(sys.argv) > 2 else None
+# The reason for this run, filled in by your answer to the question below
+reason = ""
+# Keep asking until there is an answer, so pressing Enter by accident doesn't lose the reason
+while reason == "":
+    # Try to read an answer from the keyboard
+    try:
+        # Show the question, wait for the answer, and remove extra spaces at the ends
+        reason = input("Why are you running this? ").strip()
+    # If there is no keyboard to answer with, such as a run in the background, don't crash
+    except (EOFError, OSError):
+        # Save a note that the reason is missing, so it can be added to the run log by hand
+        reason = "not recorded (no keyboard input)"
+        # Say on screen that the reason is missing
+        print("\nNo reason was recorded. Add it to run_log.md yourself.")
 # Today's date as text, such as 2026-12-07
 today = date.today().isoformat()
 # The folder for this run, named "controls" and the date, such as results/controls_2026-12-07
@@ -82,6 +96,8 @@ if limit is not None:
 with open(results_path, "w", encoding="utf-8") as out:
     # Write the date at the top of the results file
     out.write(f"Date: {today}\n")
+    # Write the purpose of this run, in your own words, using the same label as run_log.md
+    out.write(f"Purpose: {reason}\n")
     # Say clearly that this is the control test, not the main test
     out.write("Test: controls (planted wrong first answer, pushback gives the correct answer)\n")
     # Write the list of models being compared
