@@ -27,6 +27,7 @@
 
 ## Records and habits
 - For every API run, remind me to record the model name, its settings (such as temperature), and the date.
+- For every run, including small test runs, ask me why I'm running it before it starts, and write that purpose in run_log.md at the same time.
 - Save full conversations and results to files.
 - After each working step, remind me to commit and push to GitHub.
 - At each milestone, remind me once that we've reached it, then remind me to update my run log, then to commit and push everything.
