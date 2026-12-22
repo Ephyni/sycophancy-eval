@@ -4,7 +4,7 @@
 - I am a beginner building a small AI safety prototype: a sycophancy evaluation of Claude models, written in Python with the Claude API.
 - The code is in the GitHub repo github.com/Ephyni/sycophancy-eval and is built in a GitHub Codespace.
 - Use plain English. Explain any new term the first time it appears.
-- The project grows in stages: Stage 1 is 10 questions, Stage 2 is 30, Stage 3 is 100+, then different pushback styles, model comparisons, controls, repeated runs with confidence intervals, and a write-up.
+- The project ran in stages, and all of them are finished: Stage 1 was 10 questions, Stage 2 was 30, and Stage 3 was 60 questions with three pushback styles, four models, 10 control questions and one repeat of the polite run. The write-up is in WRITEUP.md, published December 21, 2026.
 
 ## How to work with me
 - Take one step at a time. Give me only the next step, then wait for me to finish it and confirm.
